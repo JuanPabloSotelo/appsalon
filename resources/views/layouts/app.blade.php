@@ -41,6 +41,15 @@
                     </li>
                 @endif
 
+
+                @auth
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('citas.*') ? 'active' : '' }}" href="{{ route('citas.index') }}">
+                            <i class="bi bi-calendar-check"></i> Mis citas
+                        </a>
+                    </li>
+                @endauth
+
                 @auth
                     @if (auth()->user()->esAdmin() && Route::has('admin.servicios.index'))
                         <li class="nav-item">

@@ -4,6 +4,15 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AppointmentController; // agrégalo junto a los demás 'use'
+
+// ===== Citas: solo usuarios autenticados =====
+Route::middleware('auth')->group(function () {
+    Route::get('/citas', [AppointmentController::class, 'index'])->name('citas.index');
+    Route::get('/citas/reservar', [AppointmentController::class, 'create'])->name('citas.create');
+    Route::post('/citas', [AppointmentController::class, 'store'])->name('citas.store');
+    Route::get('/citas/disponibilidad', [AppointmentController::class, 'disponibilidad'])->name('citas.disponibilidad');
+});
 
 // ===== Rutas públicas =====
 Route::get('/', [HomeController::class, 'index'])->name('inicio');
