@@ -51,11 +51,15 @@
                 @endauth
 
                 @auth
-                    @if (auth()->user()->esAdmin() && Route::has('admin.servicios.index'))
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.servicios.index') }}">
-                                <i class="bi bi-gear"></i> Administrar servicios
+                    @if (auth()->user()->esAdmin() && Route::has('admin.dashboard'))
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-speedometer2"></i> Administración
                             </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}"><i class="bi bi-graph-up"></i> Dashboard</a></li>
+                                <li><a class="dropdown-item" href="{{ route('admin.servicios.index') }}"><i class="bi bi-scissors"></i> Servicios</a></li>
+                            </ul>
                         </li>
                     @endif
                 @endauth

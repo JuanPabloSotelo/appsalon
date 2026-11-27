@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AppointmentController; // agrégalo junto a los demás 'use'
+use App\Http\Controllers\AdminController;
 
 // ===== Citas: solo usuarios autenticados =====
 Route::middleware('auth')->group(function () {
@@ -41,6 +42,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // ===== Solo administradores: auth (sesión) + admin (rol) =====
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Genera: index, create, store, edit, update, destroy
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
     Route::resource('servicios', ServiceController::class)
         ->except(['show'])
         ->parameters(['servicios' => 'servicio']);
