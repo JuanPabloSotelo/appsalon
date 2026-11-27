@@ -18,6 +18,16 @@
         <div class="col-auto">
             <button class="btn btn-dark" type="submit"><i class="bi bi-filter"></i> Filtrar</button>
         </div>
+        <div class="col-auto">
+            <a href="{{ route('admin.reportes.csv', request()->only('fecha_inicio', 'fecha_fin')) }}" class="btn btn-outline-success">
+                <i class="bi bi-filetype-csv"></i> Exportar CSV
+            </a>
+        </div>
+        <div class="col-auto">
+            <a href="{{ route('admin.reportes.pdf', request()->only('fecha_inicio', 'fecha_fin')) }}" class="btn btn-outline-danger">
+                <i class="bi bi-filetype-pdf"></i> Exportar PDF
+            </a>
+        </div>
     </form>
 
     <div class="row g-3 mb-4">

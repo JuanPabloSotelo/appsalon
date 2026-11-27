@@ -51,6 +51,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('agenda', [AdminController::class, 'agenda'])->name('agenda');
     Route::get('agenda/eventos', [AdminController::class, 'agendaEventos'])->name('agenda.eventos');
     Route::get('reportes', [ReportController::class, 'index'])->name('reportes.index');
+    Route::get('reportes/exportar/csv', [ReportController::class, 'exportarCsv'])->name('reportes.csv');
+    Route::get('reportes/exportar/pdf', [ReportController::class, 'exportarPdf'])->name('reportes.pdf');
 // Genera: index, create, store, edit, update, destroy
     Route::get('/', [AdminController::class, 'index'])->name('dashboard');
     Route::resource('servicios', ServiceController::class)
