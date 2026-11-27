@@ -14,7 +14,7 @@
                     <h1 class="h4 fw-bold mb-4">Editar: {{ $servicio->nombre }}</h1>
                     <form method="POST" action="{{ route('admin.servicios.update', $servicio) }}" novalidate>
                         @csrf
-                        @method('PUT') {{-- los formularios HTML solo envían GET/POST; Laravel simula PUT --}}
+                        @method('PUT')
                         @include('admin.services._form', ['textoBoton' => 'Guardar cambios'])
                     </form>
                 </div>

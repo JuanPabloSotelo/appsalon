@@ -12,6 +12,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/citas/reservar', [AppointmentController::class, 'create'])->name('citas.create');
     Route::post('/citas', [AppointmentController::class, 'store'])->name('citas.store');
     Route::get('/citas/disponibilidad', [AppointmentController::class, 'disponibilidad'])->name('citas.disponibilidad');
+    Route::get('/citas/{cita}/editar', [AppointmentController::class, 'edit'])->name('citas.edit');
+    Route::put('/citas/{cita}', [AppointmentController::class, 'update'])->name('citas.update');
+    Route::post('/citas/{cita}/cancelar', [AppointmentController::class, 'cancelar'])->name('citas.cancelar');
 });
 
 // ===== Rutas públicas =====

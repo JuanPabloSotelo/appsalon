@@ -45,6 +45,7 @@ class CitaSeeder extends Seeder
                 'hora'       => $hora,
                 'usuarioId'  => $cliente->id,
                 'total'      => $elegidos->sum('precio'),
+                'duracion'   => $elegidos->sum('duracion'),   // <-- esta línea es la nueva
                 'estado'     => $estado,
                 'created_at' => now(),
                 'updated_at' => now(),

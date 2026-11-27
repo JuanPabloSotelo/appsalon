@@ -1,43 +1,41 @@
 @extends('layouts.app')
 
-@section('title', 'Mis citas')
+@section('title', 'Servicios')
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-        <h1 class="h3 fw-bold mb-0"><i class="bi bi-calendar-check text-salon"></i> Mis citas</h1>
-        <a href="{{ route('citas.create') }}" class="btn btn-salon"><i class="bi bi-plus-lg"></i> Reservar nueva cita</a>
+    <div class="text-center mb-4">
+        <h1 class="fw-bold">Nuestros servicios</h1>
+        <p class="text-muted">Elige entre {{ $servicios->count() }} servicios disponibles</p>
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="table-responsive">
-            <table class="table align-middle mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th>Fecha</th><th>Hora</th><th>Servicios</th><th class="text-end">Total</th><th class="text-center">Estado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($citas as $cita)
-                        @php
-                            $colores = ['pendiente' => 'secondary', 'confirmada' => 'primary', 'completada' => 'success', 'cancelada' => 'danger'];
-                        @endphp
-                        <tr>
-                            <td>{{ $cita->fecha->translatedFormat('d M Y') }}</td>
-                            <td>{{ $cita->hora }}</td>
-                            <td>{{ $cita->servicios->pluck('nombre')->join(', ') }}</td>
-                            <td class="text-end">${{ number_format($cita->total, 0, ',', '.') }}</td>
-                            <td class="text-center">
-                                <span class="badge bg-{{ $colores[$cita->estado] ?? 'secondary' }}">{{ ucfirst($cita->estado) }}</span>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="5" class="text-center text-muted py-4">Aún no tienes citas reservadas.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
+    @guest
+        <div class="alert alert-light border text-center">
+            <i class="bi bi-info-circle text-salon"></i>
+            ¿Quieres reservar? <a href="{{ route('register') }}" class="text-salon fw-semibold">Crea tu cuenta</a>
+            o <a href="{{ route('login') }}" class="text-salon fw-semibold">inicia sesión</a>.
         </div>
+    @endguest
+
+    <div class="row g-4">
+        @forelse ($servicios as $servicio)
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm card-servicio">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="h5 card-title">{{ $servicio->nombre }}</h2>
+                        <p class="card-text text-muted flex-grow-1">{{ $servicio->descripcion ?: 'Sin descripción.' }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="precio">${{ number_format($servicio->precio, 0, ',', '.') }}</span>
+                            <span class="badge bg-secondary"><i class="bi bi-clock"></i> {{ $servicio->duracion }} min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="col-12">
+                <p class="text-center text-muted">Por ahora no hay servicios disponibles.</p>
+            </div>
+        @endforelse
     </div>
-    <div class="mt-3">{{ $citas->links() }}</div>
 </div>
 @endsection
