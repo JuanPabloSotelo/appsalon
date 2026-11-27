@@ -28,6 +28,7 @@ class User extends Authenticatable
         'password',
         'telefono',
         'token',
+        'activo',
     ];
 
     /** Campos que nunca se muestran al convertir el modelo a array/JSON. */
@@ -42,6 +43,7 @@ class User extends Authenticatable
             'password'   => 'hashed',   // cifra automáticamente con bcrypt al guardar
             'admin'      => 'boolean',
             'confirmado' => 'boolean',
+            'activo' => 'boolean',
         ];
     }
 

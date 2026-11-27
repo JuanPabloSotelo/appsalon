@@ -6,6 +6,8 @@ use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AppointmentController; // agrégalo junto a los demás 'use'
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\UserController;
+
 
 // ===== Citas: solo usuarios autenticados =====
 Route::middleware('auth')->group(function () {
@@ -41,7 +43,15 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // ===== Solo administradores: auth (sesión) + admin (rol) =====
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Genera: index, create, store, edit, update, destroy
+    
+    Route::get('usuarios', [UserController::class, 'index'])->name('usuarios.index');
+    Route::patch('usuarios/{usuario}/activo', [UserController::class, 'toggleActivo'])->name('usuarios.toggleActivo');
+    Route::patch('usuarios/{usuario}/rol', [UserController::class, 'actualizarRol'])->name('usuarios.actualizarRol');
+
+    Route::get('agenda', [AdminController::class, 'agenda'])->name('agenda');
+    Route::get('agenda/eventos', [AdminController::class, 'agendaEventos'])->name('agenda.eventos');
+
+// Genera: index, create, store, edit, update, destroy
     Route::get('/', [AdminController::class, 'index'])->name('dashboard');
     Route::resource('servicios', ServiceController::class)
         ->except(['show'])

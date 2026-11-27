@@ -57,9 +57,8 @@
                                 <i class="bi bi-speedometer2"></i> Administración
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}"><i class="bi bi-graph-up"></i> Dashboard</a></li>
-                                <li><a class="dropdown-item" href="{{ route('admin.servicios.index') }}"><i class="bi bi-scissors"></i> Servicios</a></li>
-                            </ul>
+                                <li><a class="dropdown-item" href="{{ route('admin.agenda') }}"><i class="bi bi-calendar3"></i> Agenda</a></li>
+                                <li><a class="dropdown-item" href="{{ route('admin.usuarios.index') }}"><i class="bi bi-people"></i> Usuarios</a></li>                            </ul>
                         </li>
                     @endif
                 @endauth

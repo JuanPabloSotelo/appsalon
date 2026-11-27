@@ -94,7 +94,14 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
-        // 3. Iniciar sesión y regenerar el ID de sesión (evita fijación de sesión)
+        // 3. ¿La cuenta está activa? (el admin puede desactivarla desde el panel)
+        if (! $usuario->activo) {
+            return back()
+                ->with('error', 'Tu cuenta ha sido desactivada. Contacta al salón.')
+                ->onlyInput('email');
+        }
+
+        // 4. Iniciar sesión y regenerar el ID de sesión (evita fijación de sesión)
         Auth::login($usuario);
         $request->session()->regenerate();
 

@@ -8,16 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('citas', function (Blueprint $table) {
-            // Minutos totales de la cita (suma de la duración de sus servicios)
-            $table->integer('duracion')->nullable()->after('total');
+        Schema::table('usuarios', function (Blueprint $table) {
+            $table->boolean('activo')->default(true)->after('admin');
         });
     }
 
     public function down(): void
     {
-        Schema::table('citas', function (Blueprint $table) {
-            $table->dropColumn('duracion');
+        Schema::table('usuarios', function (Blueprint $table) {
+            $table->dropColumn('activo');
         });
     }
 };
